@@ -1,18 +1,18 @@
 import React from 'react'
-import {createContext} from 'react'
-import Manage from './Manage';
-
-export const loginContext=createContext({name:"",class:""});
+import {useRef,useState,useEffect} from 'react'
 const App = () => {
-
+  const [name, setName] = useState("")
+  let  counter=useRef(0);
+  useEffect(() => {
+  counter.current++;
+  })
+  
   return (
-    <loginContext.Provider value={{name:"deepak",class:"deeak"}}>
     <div>
-      <h1> new messages</h1>
-      <button>click here </button>
-      <Manage/>
+      <input type="text" placeholder='Enter your name' onChange={(e)=>{setName(e.target.value)}}/>
+      <h1>{counter.current}</h1>
+
     </div>
-    </loginContext.Provider>
   )
 }
 
